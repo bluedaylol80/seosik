@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>차용증 만들기 PDF — 이자 20% 검사·상환표 | 서식뚝딱</title>
+  <meta name="description" content="차용증을 원금 한글 병기, 이자 연 20% 초과 검사(수수료 포함 실효이율), 분할 상환일정표와 함께 웹에서 작성해 인쇄·PDF로 저장하세요. 입력값은 서버로 전송·저장되지 않습니다.">
+  <link rel="canonical" href="https://bluedaylol80.github.io/seosik/loan-agreement/">
+  <meta property="og:title" content="차용증 만들기 PDF — 이자 20% 검사·상환표 | 서식뚝딱">
+  <meta property="og:description" content="차용증의 필수항목을 작성하고 수수료를 포함한 연 20% 이자 검사와 분할 상환표를 확인해 인쇄·PDF로 저장하세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bluedaylol80.github.io/seosik/loan-agreement/">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/print.css">
+  <link rel="stylesheet" href="./loan.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://bluedaylol80.github.io/seosik/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "차용증 만들기",
+          "item": "https://bluedaylol80.github.io/seosik/loan-agreement/"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header no-print">
+    <div class="wrap">
+      <a class="brand" href="../">서식뚝딱</a>
+      <span class="tagline">공식 출처와 적용일이 보이는 생활계약서 생성기</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tool-intro wrap">
+      <a class="back" href="../">← 홈으로</a>
+      <h1>차용증 만들기</h1>
+      <p class="lead">개인 간 금전거래(민법상 소비대차) 차용증을 필수 항목 누락 검사와 함께 작성하고, 그대로 인쇄하거나 PDF로 저장합니다. 이자 연 20% 초과 여부는 수수료·할인금까지 포함한 실효이율로 확인해 드립니다.</p>
+      <p class="sub">문서에 입력한 계약정보는 서버로 전송·저장되지 않습니다. 브라우저 안에서만 처리되며, 주소창·저장소·분석 도구 어디에도 담기지 않습니다.</p>
+    </section>
+
+    <div class="wrap no-print">
+      <div id="banner"></div>
+    </div>
+
+    <!-- ============ 입력 폼 (인쇄 제외) ============ -->
+    <form class="form-panel wrap" id="loan-form" novalidate autocomplete="off">
+      <div class="validation-summary" id="validation-summary" role="alert" aria-live="assertive" hidden>
+        <h2>입력을 확인해 주세요</h2>
+        <ul id="validation-list"></ul>
+      </div>
+
+      <fieldset>
+        <legend>채권자 (빌려준 사람)</legend>
+        <div class="grid-2">
+          <div class="field" data-field-wrap="creditor-name">
+            <label for="creditor-name">성명<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="creditor-name" name="creditor-name" maxlength="60" autocomplete="off">
+            <p class="field-error" id="err-creditor-name" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field-wrap="creditor-birth">
+            <label for="creditor-birth">생년월일<span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="creditor-birth" name="creditor-birth">
+            <p class="field-error" id="err-creditor-birth" aria-live="polite"></p>
+          </div>
+          <div class="field span-2" data-field-wrap="creditor-address">
+            <label for="creditor-address">주소<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="creditor-address" name="creditor-address" maxlength="200" autocomplete="off">
+            <p class="field-error" id="err-creditor-address" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field-wrap="creditor-contact">
+            <label for="creditor-contact">연락처<span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="creditor-contact" name="creditor-contact" maxlength="40" autocomplete="off" placeholder="010-0000-0000">
+            <p class="field-error" id="err-creditor-contact" aria-live="polite"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>채무자 (빌린 사람)</legend>
+        <div class="grid-2">
+          <div class="field" data-field-wrap="debtor-name">
+            <label for="debtor-name">성명<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="debtor-name" name="debtor-name" maxlength="60" autocomplete="off">
+            <p class="field-error" id="err-debtor-name" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field-wrap="debtor-birth">
+            <label for="debtor-birth">생년월일<span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="debtor-birth" name="debtor-birth">
+            <p class="field-error" id="err-debtor-birth" aria-live="polite"></p>
+          </div>
+          <div class="field span-2" data-field-wrap="debtor-address">
+            <label for="debtor-address">주소<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="debtor-address" name="debtor-address" maxlength="200" autocomplete="off">
+            <p class="field-error" id="err-debtor-address" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field-wrap="debtor-contact">
+            <label for="debtor-contact">연락처<span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="debtor-contact" name="debtor-contact" maxlength="40" autocomplete="off" placeholder="010-0000-0000">
+            <p class="field-error" id="err-debtor-contact" aria-live="polite"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>차용 내용</legend>
+        <div class="grid-2">
+          <div class="field span-2" data-field-wrap="principal">
+            <label for="principal">차용원금 (원)<span class="req" aria-hidden="true">*</span></label>
+            <p class="desc">숫자를 입력하면 아래에 한글 금액이 자동 병기됩니다.</p>
+            <input type="number" id="principal" name="principal" min="0" step="1" inputmode="numeric" placeholder="예: 15000000">
+            <p class="hangul-echo" id="principal-hangul" aria-live="polite"></p>
+            <p class="field-error" id="err-principal" aria-live="polite"></p>
+          </div>
+
+          <div class="field span-2">
+            <div class="check-row">
+              <input type="checkbox" id="no-interest" name="no-interest">
+              <label for="no-interest">무이자 (이자를 정하지 않음)</label>
+            </div>
+          </div>
+
+          <div class="field" data-field-wrap="interest-rate">
+            <label for="interest-rate">이자 — 연 이율 (%)<span class="req" aria-hidden="true">*</span></label>
+            <p class="desc">무이자에 체크하면 입력하지 않습니다.</p>
+            <input type="number" id="interest-rate" name="interest-rate" min="0" step="0.1" inputmode="decimal" placeholder="예: 5">
+            <p class="field-error" id="err-interest-rate" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="fee-amount">선취 수수료·할인금 (원) <span class="inline-note">선택</span></label>
+            <p class="desc">먼저 떼는 수수료·선이자·할인금 등. 실효이율(간주이자) 계산에 포함됩니다.</p>
+            <input type="number" id="fee-amount" name="fee-amount" min="0" step="1" inputmode="numeric" placeholder="예: 500000">
+          </div>
+        </div>
+
+        <div class="interest-box info" id="interest-box" aria-live="polite" hidden>
+          <h3 id="interest-title">실효이율 확인</h3>
+          <div id="interest-body"></div>
+          <p class="formula" id="interest-formula" hidden></p>
+          <p class="src" id="interest-src" hidden></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>변제 · 상환</legend>
+        <div class="grid-2">
+          <div class="field" data-field-wrap="due-date">
+            <label for="due-date">변제기일 (갚기로 한 날)<span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="due-date" name="due-date">
+            <p class="field-error" id="err-due-date" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field-wrap="write-date">
+            <label for="write-date">작성일<span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="write-date" name="write-date">
+            <p class="field-error" id="err-write-date" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field-wrap="repay-method">
+            <label for="repay-method">상환방법<span class="req" aria-hidden="true">*</span></label>
+            <select id="repay-method" name="repay-method">
+              <option value="일시">만기 일시상환</option>
+              <option value="분할">분할상환 (매월 원금균등)</option>
+            </select>
+            <p class="field-error" id="err-repay-method" aria-live="polite"></p>
+          </div>
+          <div class="field" id="installments-field" data-field-wrap="installments" hidden>
+            <label for="installments">분할 회차 (개월 수)<span class="req" aria-hidden="true">*</span></label>
+            <p class="desc">마지막 회차가 변제기일이 되도록 매월 상환합니다.</p>
+            <input type="number" id="installments" name="installments" min="1" max="600" step="1" inputmode="numeric" value="12">
+            <p class="field-error" id="err-installments" aria-live="polite"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>선택 특약 <span class="opt">필요할 때만 입력</span></legend>
+        <div class="grid-2">
+          <div class="field">
+            <label for="late-fee-rate">지연손해금 — 연 이율 (%) <span class="inline-note">선택</span></label>
+            <input type="number" id="late-fee-rate" name="late-fee-rate" min="0" step="0.1" inputmode="decimal" placeholder="예: 6">
+          </div>
+          <div class="field">
+            <div class="check-row">
+              <input type="checkbox" id="acceleration" name="acceleration">
+              <label for="acceleration">기한이익 상실 조항 넣기</label>
+            </div>
+            <p class="desc">지체 시 채권자 청구로 잔여 채무를 즉시 변제하도록 하는 조항.</p>
+          </div>
+          <div class="field span-2">
+            <label for="special-terms">그 밖의 특약 <span class="inline-note">선택</span></label>
+            <textarea id="special-terms" name="special-terms" maxlength="2000" placeholder="당사자가 합의한 그 밖의 조건을 자유롭게 적습니다."></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>연대보증인 <span class="opt">선택</span></legend>
+        <div class="grid-2">
+          <div class="field">
+            <label for="guarantor-name">성명</label>
+            <input type="text" id="guarantor-name" name="guarantor-name" maxlength="60" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="guarantor-birth">생년월일</label>
+            <input type="date" id="guarantor-birth" name="guarantor-birth">
+          </div>
+          <div class="field span-2">
+            <label for="guarantor-address">주소</label>
+            <input type="text" id="guarantor-address" name="guarantor-address" maxlength="200" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="guarantor-contact">연락처</label>
+            <input type="tel" id="guarantor-contact" name="guarantor-contact" maxlength="40" autocomplete="off">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="doc-toolbar" role="group" aria-label="문서 도구">
+        <button id="preview-btn" class="btn" type="submit">미리보기 검사</button>
+        <button id="print-btn" class="btn secondary" type="button" disabled>인쇄 / PDF 저장</button>
+        <button id="clear-btn" class="btn secondary" type="button">모두 지우기</button>
+        <span class="hint">인쇄 버튼은 글꼴 로딩이 끝나면 활성화됩니다. 인쇄 시 아래 문서 한 장만 출력됩니다.</span>
+      </div>
+    </form>
+
+    <!-- ============ 부가 안내 (문서 밖 · 인쇄 제외) ============ -->
+    <section class="guides wrap guide-box-wrap no-print" aria-labelledby="loan-guide-title">
+      <h2 id="loan-guide-title">차용증 작성 가이드</h2>
+      <p class="section-lead">도구 입력과 미리보기 아래에서 확인하는 참고 안내입니다. 이 가이드와 FAQ는 인쇄·PDF 문서에 포함되지 않습니다.</p>
+
+      <div class="guide-box">
+        <h3>작성 순서</h3>
+        <ol>
+          <li>채권자와 채무자의 성명·생년월일·주소·연락처를 신분증 등으로 서로 확인해 적습니다.</li>
+          <li>원금은 숫자와 한글 금액을 함께 확인하고, 무이자라면 “무이자”를 선택합니다. 이자가 있다면 연 이율과 먼저 떼는 수수료·할인금을 모두 입력합니다.</li>
+          <li>변제기일과 일시·분할 상환방법을 합의한 내용대로 적고, 선택 특약은 당사자가 이해한 문장만 넣습니다.</li>
+          <li>미리보기 검사 후 같은 내용으로 2부를 인쇄해 작성일을 확인하고 당사자가 각각 서명·날인해 1부씩 보관합니다.</li>
+          <li>계좌이체 내역·영수증·대화기록을 문서와 함께 보관합니다. 차용증만으로 실제 송금 사실까지 나타나는 것은 아닙니다.</li>
+        </ol>
+      </div>
+
+      <div class="guide-box">
+        <h3>자주 하는 실수</h3>
+        <ul>
+          <li>이자를 받을 예정인데 “무이자”와 연 이율 중 어느 쪽인지 적지 않는 경우</li>
+          <li>선이자·수수료·할인금을 빼고 명목 이율만 확인하는 경우</li>
+          <li>“나중에 갚는다”처럼 변제기일이나 분할 회차·상환방법을 구체적으로 적지 않는 경우</li>
+          <li>한쪽만 서명하거나 한 부만 작성해 상대방이 같은 내용의 문서를 보관하지 못하는 경우</li>
+          <li>연대보증인의 의사를 확인하지 않은 채 이름만 기재하거나 송금 증빙을 따로 남기지 않는 경우</li>
+        </ul>
+      </div>
+
+      <div class="guide-box">
+        <h3>법적 배경과 공식 출처</h3>
+        <p>개인 간 금전거래의 계약상 최고이자율은 현재 연 20%입니다. 수수료 등 명칭과 관계없이 실질적으로 받은 금전은 이자 판단에 포함될 수 있어 이 도구는 수수료를 합산한 실효이율도 표시합니다. 원금 10만원 미만 거래에는 이자제한법 제2조제1항이 적용되지 않는 예외가 있습니다.</p>
+        <p>차용증에는 당사자 정보, 원금, 무이자 여부 또는 이율, 변제기와 상환방법, 작성일, 서명·날인을 구체적으로 적는 것이 중요합니다. 일반 개인 간 차용증은 인지세 과세대상이 아니며, 공증은 의무가 아닙니다.</p>
+        <p>등기소 <strong id="fee-value">확정일자</strong>는 작성일을 제3자에게 증명하는 방법입니다. <span class="src" id="fee-src"></span> 단순 인증과 강제집행 인낙이 포함된 공정증서는 효과가 다르므로 강제집행·담보·보증·고액 거래는 공증사무소나 법률전문가에게 확인하세요.</p>
+        <ul class="source-list">
+          <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=117738&amp;chrClsCd=010202">국가법령정보센터 — 이자제한법 최고이자율 규정</a></li>
+          <li><a href="https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&amp;csmSeq=272&amp;ccfNo=2&amp;cciNo=2&amp;cnpClsNo=1">찾기쉬운 생활법령정보 — 차용증 작성하기</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?lsId=001568">국가법령정보센터 — 인지세법</a></li>
+        </ul>
+        <p class="guide-meta">최고이자율 기준: 연 20% · 마지막 검토일: 2026-07-17</p>
+      </div>
+
+      <div class="guide-box faq" aria-labelledby="loan-faq-title">
+        <h3 id="loan-faq-title">자주 묻는 질문</h3>
+        <details>
+          <summary>무이자 차용증에도 이자 항목을 적어야 하나요?</summary>
+          <p>이자를 받지 않기로 했다면 빈칸으로 두기보다 “무이자”라고 명시해 당사자의 합의를 분명히 남기는 편이 좋습니다.</p>
+        </details>
+        <details>
+          <summary>연 20%를 넘는 이자를 입력하면 문서를 만들 수 없나요?</summary>
+          <p>도구는 현재 최고이자율 기준을 넘는 부분을 경고하지만 입력을 차단하지 않습니다. 적용 예외나 구체적 판단이 필요한 거래는 법률전문가에게 확인하세요.</p>
+        </details>
+        <details>
+          <summary>수수료도 이자 검사에 넣어야 하나요?</summary>
+          <p>선이자·할인금·수수료처럼 먼저 공제하는 금액은 명칭과 관계없이 간주이자 판단에 포함될 수 있으므로 빠짐없이 입력해야 실효이율을 확인할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>공증이나 확정일자는 반드시 받아야 하나요?</summary>
+          <p>차용증 작성에 공증이 의무는 아닙니다. 확정일자는 작성일 증명에, 공증은 문서의 진정성 입증 등에 쓰이며 공정증서의 강제집행 관련 효과는 방식에 따라 다릅니다.</p>
+        </details>
+        <details>
+          <summary>차용증만 있으면 돈을 보낸 사실도 증명되나요?</summary>
+          <p>차용증은 실제 송금 사실 자체를 보여 주지 않습니다. 계좌이체 내역, 영수증, 관련 대화기록을 함께 보관하세요.</p>
+        </details>
+      </div>
+    </section>
+    </div>
+
+    <!-- ============ 전용 문서 화면 (인쇄 대상) ============ -->
+    <div class="doc-stage">
+      <article class="doc-sheet" id="doc-root" aria-label="차용증 미리보기">
+        <h1 class="doc-title">차 용 증</h1>
+
+        <section class="doc-section doc-clause">
+          <p>아래 당사자는 다음과 같이 금전 소비대차 계약을 체결하고, 이를 증명하기 위하여 본 차용증을 작성한다.</p>
+        </section>
+
+        <section class="doc-section doc-party">
+          <h2>당사자</h2>
+          <p><strong>채권자 (빌려준 사람)</strong></p>
+          <p>성명: <span data-field="d-creditor-name"></span> &nbsp; · &nbsp; 생년월일: <span data-field="d-creditor-birth"></span></p>
+          <p>주소: <span data-field="d-creditor-address"></span></p>
+          <p>연락처: <span data-field="d-creditor-contact"></span></p>
+          <p class="party-gap"><strong>채무자 (빌린 사람)</strong></p>
+          <p>성명: <span data-field="d-debtor-name"></span> &nbsp; · &nbsp; 생년월일: <span data-field="d-debtor-birth"></span></p>
+          <p>주소: <span data-field="d-debtor-address"></span></p>
+          <p>연락처: <span data-field="d-debtor-contact"></span></p>
+        </section>
+
+        <section class="doc-section doc-clause">
+          <h2>제1조 (차용금액)</h2>
+          <p>채무자는 채권자로부터 아래 금액을 차용하였음을 확인한다.</p>
+          <p>차용원금: <span data-field="d-principal"></span></p>
+        </section>
+
+        <section class="doc-section doc-clause">
+          <h2>제2조 (이자)</h2>
+          <p data-field="d-interest"></p>
+          <p id="d-fee-line" hidden>선취 수수료·할인금: <span data-field="d-fee"></span> — 이 금액은 실질 이자(간주이자)에 포함될 수 있다.</p>
+        </section>
+
+        <section class="doc-section doc-clause">
+          <h2>제3조 (변제기 및 상환방법)</h2>
+          <p>변제기일: <span data-field="d-due"></span></p>
+          <p data-field="d-method"></p>
+        </section>
+
+        <section class="doc-section" id="d-schedule-section" hidden>
+          <h2>상환일정표</h2>
+          <table>
+            <thead>
+              <tr><th>회차</th><th>상환일</th><th>상환원금(원)</th><th>이자(원)</th><th>잔액(원)</th></tr>
+            </thead>
+            <tbody id="d-schedule-body"></tbody>
+            <tfoot id="d-schedule-foot"></tfoot>
+          </table>
+          <p class="schedule-note" data-field="d-schedule-note"></p>
+        </section>
+
+        <section class="doc-section doc-clause" id="d-extra-section" hidden>
+          <h2>제4조 (특약사항)</h2>
+          <p id="d-latefee-line" hidden>지연손해금: <span data-field="d-latefee"></span></p>
+          <p id="d-accel-line" hidden>기한이익 상실: 채무자가 원리금 지급을 지체하거나 그 밖에 채권 보전에 중대한 사유가 발생한 때에는, 채권자의 청구에 따라 채무자는 기한의 이익을 상실하고 잔여 채무 전액을 즉시 변제한다.</p>
+          <p id="d-special-line" hidden data-field="d-special"></p>
+        </section>
+
+        <section class="doc-section doc-party" id="d-guarantor-section" hidden>
+          <h2>연대보증인</h2>
+          <p>성명: <span data-field="d-guarantor-name"></span> &nbsp; · &nbsp; 생년월일: <span data-field="d-guarantor-birth"></span></p>
+          <p>주소: <span data-field="d-guarantor-address"></span></p>
+          <p>연락처: <span data-field="d-guarantor-contact"></span></p>
+          <p>위 연대보증인은 채무자의 위 채무를 연대하여 보증한다.</p>
+        </section>
+
+        <section class="doc-section doc-clause">
+          <p>본 증서는 2부를 작성하여 채권자와 채무자가 각 1부씩 보관하며, 장과 장 사이에 간인한다.</p>
+        </section>
+
+        <p class="doc-date">작성일: <span data-field="d-write-date"></span></p>
+
+        <section class="doc-signature">
+          <h2>서명</h2>
+          <p class="sig-line">채권자 &nbsp; <span data-field="d-creditor-name2"></span> &nbsp; (서명 또는 날인) &nbsp; ______________________</p>
+          <p class="sig-line">채무자 &nbsp; <span data-field="d-debtor-name2"></span> &nbsp; (서명 또는 날인) &nbsp; ______________________</p>
+          <p class="sig-line" id="d-guarantor-sig" hidden>연대보증인 &nbsp; <span data-field="d-guarantor-name2"></span> &nbsp; (서명 또는 날인) &nbsp; ______________________</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="wrap">
+      <nav aria-label="정책 문서">
+        <a href="../support/">후원</a>
+        <a href="../legal/terms/">이용약관</a>
+        <a href="../legal/privacy/">개인정보처리방침</a>
+        <a href="../legal/notice/">유의사항</a>
+        <a href="../legal/refund/">환불정책</a>
+      </nav>
+      <nav aria-label="공식 출처">
+        <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=117738&amp;chrClsCd=010202">최고이자율 규정</a>
+        <a href="https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&amp;csmSeq=272&amp;ccfNo=2&amp;cciNo=2&amp;cnpClsNo=1">차용증 작성 공식 안내</a>
+        <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsId=001568">인지세법</a>
+      </nav>
+      <p class="legal-note">
+        공식 법령·서식을 바탕으로 작성을 돕는 참고 도구입니다.
+        개별 사안의 판단이 필요하면 변호사·공증사무소·국세청 등 전문가·기관에 문의하세요.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./loan.js"></script>
+</body>
+</html>

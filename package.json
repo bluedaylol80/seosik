@@ -1,0 +1,11 @@
+{
+  "name": "seosik-ttukttak-product",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static, framework-free generator for Korean everyday contracts. 'type: module' only tells Node to treat .js/.mjs as ES modules when running check_rules.mjs and the UA unit test. No dependencies, no bundler, no build step.",
+  "scripts": {
+    "check:rules": "node scripts/check_rules.mjs",
+    "test:ua": "node test/ua_detect.test.mjs"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "manifestVersion": "1.0.0",
+  "product": "서식뚝딱 (생활계약서 생성기)",
+  "checkedAt": "2026-07-17",
+  "note": "각 rule에 effectiveTo가 있으면 그 날짜까지만 유효하며, 기준일이 지나면 scripts/check_rules.mjs가 exit 1(fail-closed)로 배포를 막고 프론트(rules.js)는 해당 검사·도우미 UI를 비활성화한다. effectiveTo=null은 만료일이 정해지지 않은 상시 조항으로, 개정 시 checkedAt과 함께 수동 갱신한다.",
+  "rules": [
+    {
+      "ruleId": "kr.minimum_wage.hourly",
+      "label": "2026년 최저임금(시급)",
+      "value": 10320,
+      "unit": "원/시간",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-12-31",
+      "primarySource": {
+        "name": "최저임금위원회 고시 안내",
+        "url": "https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4657",
+        "statute": "고용노동부 고시 제2025-47호(2025-08-05 고시, 2026-01-01 시행)"
+      },
+      "checkedAt": "2026-07-17",
+      "notes": "업종 구분 없이 전 사업장 동일 적용. 월 환산액 2,156,880원(월 209시간 기준)."
+    },
+    {
+      "ruleId": "kr.max_interest.rate",
+      "label": "이자제한법상 최고이자율",
+      "value": 20,
+      "unit": "%/년",
+      "effectiveFrom": "2021-07-07",
+      "effectiveTo": null,
+      "primarySource": {
+        "name": "이자제한법 제2조제1항의 최고이자율에 관한 규정(대통령령)",
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=117738&chrClsCd=010202",
+        "statute": "대통령령 제31593호(2021-04-06 개정, 2021-07-07 시행)"
+      },
+      "checkedAt": "2026-07-17",
+      "flags": {
+        "notAppliedBelowPrincipal": 100000,
+        "notAppliedNote": "원금이 10만원 미만인 대차에는 이자제한법 최고이자율 규정이 적용되지 않는다."
+      },
+      "notes": "개인 간 금전거래(이자제한법)와 대부업 대출(대부업법) 모두 현재 연 20%로 동일. 시행령 사항이라 대통령령 개정만으로 바뀔 수 있어 정기 재확인 대상."
+    },
+    {
+      "ruleId": "kr.weekly_holiday_pay",
+      "label": "주휴수당 지급 요건",
+      "value": {
+        "minWeeklyHours": 15,
+        "averagingWeeks": 4,
+        "requiresFullAttendance": true
+      },
+      "unit": "조건",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "primarySource": {
+        "name": "근로기준법 제55조·제18조제3항, 동법 시행령 제30조",
+        "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C55%EC%A1%B0",
+        "statute": "근로기준법 제55조(휴일)·시행령 제30조(유급휴일). 4주 평균 1주 소정근로시간 15시간 미만이면 미적용(제18조제3항)."
+      },
+      "checkedAt": "2026-07-17",
+      "notes": "지급 요건: (1) 4주 평균 1주 소정근로시간 15시간 이상, (2) 해당 주 소정근로일 개근. 상시 근로자 수와 무관(5인 미만도 적용). 상시 시행 조항이라 만료일 없음 — 개정 시 갱신."
+    },
+    {
+      "ruleId": "kr.fixed_date_stamp.fee",
+      "label": "확정일자 수수료(등기소)",
+      "value": 600,
+      "unit": "원/인",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "primarySource": {
+        "name": "찾기쉬운 생활법령정보 — 금전거래(차용증 작성)",
+        "url": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=272&ccfNo=2&cciNo=2&cnpClsNo=1",
+        "statute": "등기소 확정일자 부여(작성일 입증·제3자 대항력 목적). 공증과 달리 저비용."
+      },
+      "checkedAt": "2026-07-17",
+      "notes": "차용증 자체에 공증·확정일자는 법적 의무 아님. 확정일자는 등기소에서 1인당 600원."
+    }
+  ]
+}

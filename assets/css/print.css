@@ -1,0 +1,101 @@
+/* print.css — shared A4 print pipeline for document screens.
+   Goal: print exactly one .doc-sheet as an A4 page, black-on-white readable,
+   ads/nav/form-controls/guide-boxes fully removed, signature block never split.
+   Meaning must survive even if the browser drops background colors. */
+
+@media print {
+  /* A4 page, no browser margin box; the sheet supplies its own safe padding. */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt;
+  }
+
+  /* Everything that is not the document is print-excluded. */
+  .site-header,
+  .site-footer,
+  .doc-toolbar,
+  .env-banner,
+  .form-panel,
+  .guide-box,
+  .app-controls,
+  .no-print,
+  nav,
+  button {
+    display: none !important;
+  }
+
+  .doc-stage { background: #fff !important; padding: 0 !important; }
+
+  .doc-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    /* Safe inner margins keep content within ~95% of the page so nothing clips
+       at the physical non-printable edge. */
+    padding: 16mm 15mm;
+    margin: 0 auto !important;
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Fixed-px fallback for legacy Safari that mishandles mm in @page/print. */
+  @supports not (width: 1mm) {
+    .doc-sheet {
+      width: 794px;
+      min-height: 1123px;
+      padding: 60px 57px;
+    }
+  }
+
+  /* Black-on-white; do not depend on background printing. Force exact only as a
+     bonus for engines that honor it — the design already reads without color. */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Keep semantic blocks whole across page breaks. */
+  .doc-section,
+  .doc-party,
+  .doc-clause,
+  .doc-notice {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Signature block must stay as one unit. */
+  .doc-signature {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-top: 10mm;
+  }
+
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+
+  /* Long tables (e.g. repayment schedule) may flow, but rows stay intact and
+     the header repeats on each printed page. */
+  table { width: 100%; border-collapse: collapse; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr, td, th { break-inside: avoid; page-break-inside: avoid; }
+  td, th { border: 1px solid #000; padding: 4px 6px; }
+
+  a { color: #000 !important; text-decoration: none; }
+  /* Do not expand link URLs into print — document values must stay clean. */
+  a[href]::after { content: ''; }
+}
+
+/* Screen-only affordance so the sheet reads as paper before printing. */
+@media screen {
+  .print-only { display: none; }
+}

@@ -1,0 +1,231 @@
+/* contract.css — screen styles specific to the 단시간 근로계약서 generator.
+   Extends (never edits) base.css / print.css. Print exclusion of .form-panel,
+   .guide-box, .no-print, .doc-toolbar, buttons and nav is handled by print.css;
+   this file only adds screen presentation and the document's own typography. */
+
+/* ---- Intro ---- */
+.intro { padding: 32px 0 4px; }
+.intro h1 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); letter-spacing: -0.02em; margin: 0 0 12px; }
+.intro .lead { font-size: 1.06rem; color: var(--ink-soft); max-width: 46em; margin: 0 0 10px; }
+.intro .sub { color: var(--muted); font-size: 0.92rem; margin: 4px 0; }
+.intro .sub b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ---- Toolbar ---- */
+.doc-toolbar .toolbar-inner { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.doc-toolbar .toolbar-inner .hint { flex: 1 1 240px; }
+
+/* ---- Layout: form then document, stacked ---- */
+.app-layout { display: block; }
+
+/* ---- Form panel ---- */
+.form-panel { margin: 8px 0 0; }
+.form-panel fieldset {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 18px 20px;
+  margin: 0 0 18px;
+  background: var(--bg);
+  /* fieldset's default min-width:min-content defeats .table-scroll's
+     overflow-x on narrow viewports (QA F1) — allow it to shrink. */
+  min-width: 0;
+}
+.form-panel legend {
+  font-weight: 800;
+  font-size: 1.02rem;
+  padding: 0 8px;
+  color: var(--ink);
+}
+.form-panel .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+.form-panel .field:last-child { margin-bottom: 0; }
+.form-panel input[type="text"],
+.form-panel input[type="date"],
+.form-panel input[type="time"],
+.form-panel input[type="number"],
+.form-panel select {
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  width: 100%;
+  min-height: 44px;
+}
+.form-panel input:focus-visible,
+.form-panel select:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.req {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--danger);
+  margin-left: 4px;
+  vertical-align: 1px;
+}
+.tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+.tag.est { background: #eef2fb; color: var(--brand); border: 1px solid #cdd8f2; }
+
+.field-help { font-size: 0.85rem; font-weight: 500; color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
+.field-help.inline { margin: 2px 0 0; }
+
+.radio-row { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 14px; }
+.radio, .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.checkbox { margin: 4px 0 6px; }
+.radio input, .checkbox input { width: 20px; height: 20px; }
+
+/* ---- Weekday input table ---- */
+.table-scroll { overflow-x: auto; }
+.day-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.day-table th, .day-table td { padding: 8px 8px; text-align: center; border-bottom: 1px solid var(--line-soft); }
+.day-table thead th { font-size: 0.82rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.day-table td label { font-weight: 800; }
+.day-table input[type="time"] { min-width: 120px; }
+.day-table input[type="number"] { max-width: 90px; text-align: right; }
+.day-table input { min-height: 40px; }
+
+/* ---- Alerts / notices ---- */
+.missing-alert, .minwage-alert, .break-alert, .rule-notice {
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+.missing-alert.warn, .break-alert.warn { background: #fff5e6; border: 1px solid #ecd39b; color: #5f4300; }
+.missing-alert.ok, .minwage-alert.ok { background: #eaf6ef; border: 1px solid #b6ddc6; color: var(--ok); }
+.minwage-alert.danger { background: #fdeced; border: 1px solid #e6b8bc; color: var(--danger); }
+.rule-notice { background: #f3f4f6; border: 1px solid #d7dce3; color: var(--ink-soft); }
+.minwage-alert { margin-top: -4px; }
+
+/* ---- 주휴수당 도우미 ---- */
+fieldset.helper { background: var(--brand-soft); border-color: #cdd8f2; }
+.wh-result { margin-top: 8px; }
+.wh-amount { margin: 6px 0; font-size: 1.15rem; }
+.wh-amount b { color: var(--brand); font-variant-numeric: tabular-nums; }
+.wh-detail, .wh-check, .wh-hidden-note {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin: 6px 0 0;
+  font-weight: 500;
+}
+.wh-check { color: var(--muted); }
+.wh-hidden-note { color: var(--muted); }
+
+/* ---- Guide box ---- */
+.guide-box {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--warn);
+  border-radius: 8px;
+  padding: 16px 18px;
+  background: #fffdf7;
+  margin: 4px 0 8px;
+}
+.guide-box h3 { margin: 0 0 8px; font-size: 1rem; }
+.guide-box ol, .guide-box ul { margin: 0; padding-left: 22px; }
+.guide-box li { margin: 6px 0; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.55; }
+.contract-guides { margin-top: 42px; }
+.contract-guides > h2 { font-size: 1.2rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+.contract-guides .section-lead { color: var(--muted); margin: 0 0 16px; }
+.contract-guides .guide-box { border-left-color: var(--brand); background: var(--bg-soft); margin-bottom: 14px; }
+.guide-box p { margin: 0 0 7px; font-size: 0.93rem; color: var(--ink-soft); line-height: 1.65; }
+.guide-box .guide-meta { margin-top: 12px; color: var(--muted); font-size: 0.84rem; }
+.guide-box details { border-top: 1px solid var(--line); padding: 11px 0; }
+.guide-box details:first-of-type { margin-top: 8px; }
+.guide-box details:last-child { padding-bottom: 2px; }
+.guide-box summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.guide-box details p { margin: 8px 0 0; padding-left: 2px; }
+
+/* ======================================================================
+ * Printable document (screen presentation; print.css owns @media print)
+ * ====================================================================== */
+.doc-subtitle { text-align: center; color: #333; margin: -4mm 0 8mm; font-size: 1rem; letter-spacing: 0.1em; }
+.doc-lead { margin: 0 0 8mm; line-height: 1.8; }
+
+.doc-sheet .doc-clause { margin: 0 0 6mm; }
+.doc-sheet .doc-clause h2 {
+  font-size: 1.05rem;
+  margin: 0 0 3mm;
+  padding-bottom: 1mm;
+  border-bottom: 1px solid #222;
+  letter-spacing: -0.01em;
+}
+.doc-sheet .doc-clause p { margin: 0 0 2mm; line-height: 1.75; }
+.doc-sheet .doc-fine { font-size: 0.82rem; color: #444; line-height: 1.6; }
+
+.doc-sheet .fv {
+  font-weight: 700;
+  border-bottom: 1px solid #000;
+  padding: 0 4px;
+  display: inline-block;
+  min-width: 3em;
+  word-break: break-word;
+}
+.doc-sheet .dl { display: block; }
+.doc-sheet .dl-v { font-weight: 700; }
+
+.doc-terms { list-style: none; margin: 0; padding: 0; }
+.doc-terms li { margin: 0 0 2.5mm; line-height: 1.7; }
+
+/* Document schedule table */
+.doc-schedule { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm; font-size: 0.92rem; }
+.doc-schedule th, .doc-schedule td { border: 1px solid #000; padding: 3px 8px; text-align: center; }
+.doc-schedule thead th { background: #f0f0f0; font-weight: 700; }
+.doc-schedule tfoot th, .doc-schedule tfoot td { font-weight: 800; }
+.doc-schedule tfoot td { text-align: center; }
+
+/* Signature block */
+.doc-signature { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 12mm; }
+.doc-signature .sig-block { border-top: 1px solid #000; padding-top: 3mm; }
+.doc-signature .sig-title { font-weight: 800; margin-bottom: 2mm; }
+.doc-signature p { margin: 1.5mm 0; line-height: 1.6; font-size: 0.95rem; }
+@media (max-width: 560px) { .doc-signature { grid-template-columns: 1fr; gap: 6mm; } }
+
+/* Source box */
+.source-box {
+  margin-top: 10mm;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 4mm 5mm;
+  background: #fafafa;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.source-box p { margin: 0 0 2mm; }
+.source-box p:last-child { margin-bottom: 0; }
+.source-box .fine { color: #444; font-size: 0.8rem; }
+
+/* Print: source box stays black-on-white and readable without background. */
+@media print {
+  .doc-subtitle { color: #000; }
+  .source-box { background: #fff; border-color: #000; }
+  .doc-schedule thead th { background: #fff; }
+}

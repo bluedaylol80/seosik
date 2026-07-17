@@ -1,0 +1,25 @@
+{
+  "form": "표준근로계약서(단시간근로자용) 기준 원문",
+  "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20250300356",
+  "fileUrl": "https://www.moel.go.kr/common/downloadFile.do?file_seq=20250800411&bbs_seq=20250300356&bbs_id=29&file_ext=hwp",
+  "publisher": "고용노동부",
+  "postTitle": "개정 「표준 근로계약서」 및 「표준 취업규칙」 게시",
+  "fileName": "개정 표준근로계약서(2025년, 배포).hwp",
+  "version": "2025-03-07",
+  "sha256": "8acbe67ba95fd53432b80cbdbc82e9cb118534775ada58b832437eae2b4ea99c",
+  "fileSize": 69120,
+  "fileFormat": "HWP 5.0 (OLE Compound Document, magic d0cf11e0)",
+  "license": "미표시·법정항목 독자 재구성",
+  "licenseNote": "게시 페이지에 공공누리(KOGL) 유형 표기(유형1~4)가 없음을 2026-07-17 실측 확인. 원문 hwp를 재배포·복제하지 않고, 근로기준법 제17조·기간제 및 단시간근로자 보호 등에 관한 법률 제17조의 법정 필수 명시항목을 근거로 문구·레이아웃을 독자 구성한다.",
+  "sourceNotice": "기준 서식: 고용노동부 2025-03-07 개정 표준근로계약서 참조(마지막 검토일 2026-07-17). 본 서비스가 생성하는 문서는 법정 필수항목 기반의 독자 구성물이며 고용노동부 원문 서식과 동일하지 않다.",
+  "modifications": "원문 hwp는 산출물에 포함하지 않음. 단시간근로자 필수 명시항목(계약기간·근무장소·업무내용·근로일 및 근로일별 근로시간·휴게·주휴일·휴가·임금 구성/계산/지급방법)만 웹 입력형으로 재구성. 필드 1:1 대조표는 WO-04에서 작성 완료(ops/qa/field_mapping.md).",
+  "retrievedAt": "2026-07-17",
+  "checkedAt": "2026-07-17",
+  "checkedNote": "WO-04에서 근로기준법 제17조 및 기간제 및 단시간근로자 보호 등에 관한 법률 제17조의 법정 필수 명시항목을 폼 필드·문서 출력 위치와 1:1로 대조 검토 완료(ops/qa/field_mapping.md). 원문 hwp 내부 텍스트를 재배포·복제하지 않고 법정항목 기준으로 독자 구성했으므로, 검토 대상은 '법정 필수항목의 누락 없는 반영'이며 통과함.",
+  "verification": {
+    "method": "Invoke-WebRequest(GET, browser UA + Referer) → Get-FileHash -Algorithm SHA256",
+    "verifiedAt": "2026-07-17",
+    "downloaded": true,
+    "integrityNote": "다운로드 실측 성공(69,120 bytes). 선두 8바이트 d0 cf 11 e0 a1 b1 1a e1 = OLE Compound File 시그니처로, HTML 오류 페이지가 아닌 실제 HWP 바이너리임을 확인."
+  }
+}

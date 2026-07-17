@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /seosik/
+
+Sitemap: https://bluedaylol80.github.io/seosik/sitemap.xml
