@@ -110,6 +110,49 @@
 .day-table input[type="number"] { max-width: 90px; text-align: right; }
 .day-table input { min-height: 40px; }
 
+/* ---- Mobile day-table: card layout (≤520px) ----
+   The 5-column row cannot fit narrow phones; time inputs were clipped behind
+   .table-scroll (user-reported 2026-07-17). Re-flow each day row into a
+   2-line grid card: [chk][day][start][end] / [chk][day][break····].
+   Screen-only so print/PDF keeps the original table. */
+@media screen and (max-width: 520px) {
+  .day-table thead { display: none; }
+  .day-table, .day-table tbody { display: block; width: 100%; }
+  .day-table tr {
+    display: grid;
+    grid-template-columns: 28px 34px 1fr 1fr;
+    grid-template-areas:
+      "chk day start end"
+      "chk day break break";
+    gap: 4px 8px;
+    align-items: end;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  /* min-width:0 — grid items default to min-width:auto and refuse to shrink
+     below the time input's intrinsic width, re-clipping the 종료/휴게 cells. */
+  .day-table td { display: block; padding: 0; border-bottom: none; text-align: left; min-width: 0; }
+  .day-table td:nth-child(1) { grid-area: chk; align-self: center; }
+  .day-table td:nth-child(2) { grid-area: day; align-self: center; }
+  .day-table td:nth-child(3) { grid-area: start; }
+  .day-table td:nth-child(4) { grid-area: end; }
+  .day-table td:nth-child(5) { grid-area: break; }
+  .day-table td:nth-child(3)::before { content: "시작"; }
+  .day-table td:nth-child(4)::before { content: "종료"; }
+  .day-table td:nth-child(5)::before { content: "휴게(분)"; }
+  .day-table td:nth-child(3)::before,
+  .day-table td:nth-child(4)::before,
+  .day-table td:nth-child(5)::before {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 0 0 2px;
+  }
+  .day-table input[type="time"] { min-width: 0; width: 100%; }
+  .day-table input[type="number"] { max-width: none; width: 100%; }
+}
+
 /* ---- Alerts / notices ---- */
 .missing-alert, .minwage-alert, .break-alert, .rule-notice {
   border-radius: 8px;

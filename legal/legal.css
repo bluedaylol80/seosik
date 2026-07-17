@@ -137,3 +137,6 @@
 @media (max-width: 640px) {
   .legal-toc ol { columns: 1; }
 }
+
+/* Long inline code tokens (file paths) must wrap on narrow screens (2026-07-17 mobile fix) */
+code { overflow-wrap: anywhere; word-break: break-all; }
